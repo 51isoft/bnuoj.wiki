@@ -18,7 +18,7 @@
   * vjudge判题程序需要`libcurl`
 
 ### 操作步骤
- * 将BNUOJ项目clone出来`git clone https://github.com/51isoft/bnuoj.git && cd bnuoj && git submodule update --init`
+ * 将BNUOJ项目clone出来`git clone --recursive https://github.com/51isoft/bnuoj.git`
  * 将您希望使用的前端版本（web-v3/v2/v1...）复制到您的网页目录（一般为/var/www，nginx默认为/usr/share/nginx/www）下，backend复制到工作目录。 
  * 参考相关文档配置好nginx服务器（参考：http://www.howtoforge.com/installing-nginx-with-php5-and-php-fpm-and-mysql-support-lemp-on-debian-wheezy）
  * 建立工作用户
