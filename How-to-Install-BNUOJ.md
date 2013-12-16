@@ -29,7 +29,7 @@
   * judger/config.ini：judger端口、验证用的字符串、一个低权限的账号的UID（不是用户名！！UID可在/etc/passwd中查看到）
  * 将bnuoj_new.sql导入到MYSQL中。
  * 编译SERVER和JUDGER
-  * judger：`g++ *.cpp -o judger -O`
+  * judger：`g++ *.cpp -o judger`
   * dispatcher：`g++ server.cpp -l mysqlclient -l pthread -o dispatcher`
   * vjudge：`g++ XXXhandler.cpp -o XXXjudge -lcurl`，如果目录中有entities.c的话则需要先编译entities.o（`gcc -c entities.c`），再联合编译（`g++ XXXhandler.cpp entities.o -o XXXjudge -lcurl`）。
  * 运行程序：
