@@ -31,7 +31,7 @@
  * 编译SERVER和JUDGER
   * judger：`g++ *.cpp -o judger`
   * dispatcher：`g++ server.cpp -l mysqlclient -l pthread -o dispatcher`
-  * vjudge：`g++ XXXhandler.cpp -o XXXjudge -lcurl`，如果目录中有entities.c的话则需要先编译entities.o（`gcc -c entities.c`），再联合编译（`g++ XXXhandler.cpp entities.o -o XXXjudge -lcurl`）。
+  * vjudge：`gcc -c entities.c` 之后 `g++ *.cpp entities.o -lcurl -lpthread -ljpeg -lhtmlcxx -lre2 -ovjudge`。
  * 运行程序：
   * chaserver
      * 使用普通账户启动，执行命令：`nohup ./dispatcher &`
