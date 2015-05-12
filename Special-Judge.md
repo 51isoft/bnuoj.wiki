@@ -8,10 +8,12 @@ problem表中isspj字段表明题目是否有Special Judge及Special Judge的语
 # SPJ调用
 
 评测器调用SPJ不附带任何参数，并向其标准输入（stdin）写入4行：
+
     输入数据的文件名
     标准输出的文件名
     用户输出的文件名
     用户源程序的文件名
+
 SPJ应从标准输入（stdin）读入以上内容，然后根据需要自行打开及读取相应文件
 
 # SPJ返回
