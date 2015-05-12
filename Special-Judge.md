@@ -5,6 +5,10 @@ problem表中isspj字段表明题目是否有Special Judge及Special Judge的语
 * isspj=1：C++的Special Judge
 * isspj=2：Java的Special Judge
 
+# SPJ存放位置
+
+SPJ程序应当以源代码的形式存放在judger目录下面的spj目录，命令为[题号].cpp或者[题号].java
+
 # SPJ调用
 
 评测器调用SPJ不附带任何参数，并向其标准输入（stdin）写入4行：
