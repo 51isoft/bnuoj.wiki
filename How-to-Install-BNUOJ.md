@@ -1,67 +1,54 @@
-# 新版BNUOJ的一些配置说明
+# 依赖
+ * v1、v2、v3版web均需要`PHP5`以上版本（v1、v2已不再支持），并开启`mysql`和`curl`支持。v3如果需要`[tex]`标签支持，需要`tetex tetex-extra （或texlive） ghostscript imagemagick`，如果打算使用此功能请在conn.php中注释掉`latex_content($data)`函数处理标签。
+ * backend：`libmysqlclient libpthread`
+ * judger: `libpthread`
+ * vjudge: `glib2.0 libre2 libcurl libjpeg libhtmlcxx libcrypto`
+ * 本地判题需要有相应环境，例如`gcc openjdk fpc python`等
+ * 编译backend与vjudge请安装相应库的dev包
 
-## BNUOJ配置方法
+# 编译安装
+## Web v3
+ * 将`bnuoj-web-v3`项目clone出来`git clone https://github.com/BNUACM/bnuoj-web-v3`
+ * 参考相关文档配置好`nginx`或其他Web容器（参考`http://www.howtoforge.com/installing-nginx-with-php5-and-php-fpm-and-mysql-support-lemp-on-debian-wheezy`） 
+ * 将相应文件复制到您的网页目录（一般为`/var/www`，`nginx`默认为`/usr/share/nginx/www`）下
+ * 安装composer：`curl -sS https://getcomposer.org/installer | php`
+ * 安装依赖组件: `php composer.phar install`
+ * 参照`config.sample.php`配置`config.php`，注意端口、验证字符串需要与dispatcher配置相同
+ * 导入`https://github.com/51isoft/bnuoj/blob/master/bnuoj-schema.sql`到数据库
 
-### 介绍
+## Backend/Dispatcher(Required)
+ * 编译：
+  * git clone https://github.com/BNUACM/bnuoj-backend
+  * cd bnuoj-backend/dispatcher-v2
+  * g++ *.cpp -o dispatcher -lpthread -lmysqlclient
+ * 参照config.sample.ini配置config.ini
 
-新版BNUOJ是由 _51isoft_ 开发的北京师范大学的ACM在线评测系统。支持分布式判题、多OJ提交、多种积分规则、比赛回放、比赛结果导入、代码共享等等功能。
-
-本页面将指导您将安装BNUOJ安装到您电脑中，示例采用nginx + php5-fpm在Debian 6.0.3。
-
-### 系统环境需求
-
- * Ubuntu 8.04以上（理论上可以运行于6.10以上，未测）或者Debian 4.0以上（以下未测），CentOS与Fedora未测试
- * BNUOJ新版与老版均依赖以下软件包：`git php5 mysql-server mysql-client libmysql++-dev php5-fpm php5-mysql php5-curl nginx g++`
- * 新版BNUOJ的一些新功能需要额外的包，列举如下：
-  * `[tex][/tex]`标签支持，需要`tetex tetex-extra （或texlive） ghostscript imagemagick`，如果打算使用此功能请在conn.php中注释掉`latex_content($data)`函数处理标签。
- * 常用语言包列举如下，您可以根据需要增减：`sun-java6-bin sun-java6-jdk lighttpd fpc python`
-  * vjudge判题程序需要`libcurl`
-
-### 操作步骤
- * 将BNUOJ项目clone出来`git clone --recursive https://github.com/51isoft/bnuoj.git`
- * 将您希望使用的前端版本（web-v3/v2/v1...）复制到您的网页目录（一般为/var/www，nginx默认为/usr/share/nginx/www）下，backend复制到工作目录。 
- * 参考相关文档配置好nginx服务器（参考：http://www.howtoforge.com/installing-nginx-with-php5-and-php-fpm-and-mysql-support-lemp-on-debian-wheezy）
+## Backend/Judger(Optional)
+ * 本地判题需要此组件
+ * 编译
+  * git clone https://github.com/BNUACM/bnuoj-backend
+  * cd bnuoj-backend/judger-v2
+  * g++ *.cpp -o judger -lpthread
  * 建立工作用户
-  * 建立一个低权限的账户，UID填入JUDGER配置文件中（替换1002）
- * 修改配置文件
-  * 前端版本下的：config.php：server端口、验证用的字符串、数据库信息
-  * dispatcher/config.ini：server端口、验证用的字符串、数据库信息
-  * judger/config.ini：judger端口、验证用的字符串、一个低权限的账号的UID（不是用户名！！UID可在/etc/passwd中查看到）
- * 将bnuoj_new.sql导入到MYSQL中。
- * 编译SERVER和JUDGER
-  * judger：`g++ *.cpp -o judger`
-  * dispatcher：`g++ server.cpp -l mysqlclient -l pthread -o dispatcher`
-  * vjudge：`gcc -c entities.c` 之后 `g++ *.cpp entities.o -lcurl -lpthread -ljpeg -lhtmlcxx -lre2 -ovjudge`。
- * 运行程序：
-  * chaserver
-     * 使用普通账户启动，执行命令：`nohup ./dispatcher &`
-  * chaclient
-     * 使用超级账户（root，普通用户可执行`sudo -s`切换过去）启动，执行命令：`nohup ./judger A.B.C.D XXXX &`，默认应该为`nohup ./judger 127.0.0.1 5907 &`
-     * A.B.C.D表示SERVER运行所在的IP地址，一般情况下为127.0.0.1（本机）；XXXX表示CHASERVER的端口
-     * 如果不使用超级用户启动，代码中的setuid函数将会失效，您或许将不能：
-         * 很好的监视用户程序的系统调用
-         * 防止用户非法直接读取答案数据
-     * 将目录拥有者变为root：chown root judger -hR
-     * 将testdata目录权限改为600：`chmod 600 testdata -R`
-  * vjudge
-     * 使用普通账户启动，执行命令：`nohup ./XXXjudge A.B.C.D XXXX &`
-     * A.B.C.D表示SERVER运行所在的IP地址，一般情况下为127.0.0.1（本机）；XXXX表示CHASERVER的端口
+  * 建立一个低权限的账户，UID填入config.ini中（替换1002）
+ * 参照config.sample.ini配置config.ini，注意端口、验证字符串需要与dispatcher配置相同。
 
-### 若干说明
+## Vjudge(Optional) 
+ * 远程判题需要此组件
+ * 编译
+  * git clone https://github.com/BNUACM/bnuoj-vjudge
+  * cd bnuoj-vjudge/vjudge-v2/
+  * gcc -c entities.c
+  * g++ *.cpp -o vjudge \`(pkg-config --cflags glib-2.0)\` -lre2 -lcurl -lpthread -ljpeg -lhtmlcxx -lcrypto -lglib-2.0 entities.o 
+ * 参照config.sample.ini配置config.ini，注意端口和验证字符串需要与dispatcher相同。
+  * 通过config.ini中相应字段的有无可以开启/关闭相应的VJ，例如若其中有[PKU]字段则开启PKU的VJ，没有则关闭。
+  * 每一VJ下可配置一个以上的帐号，以加快判题速度。
 
- * 为防止用户读取数据，请使用root账户采用scp的方式上传数据，具体方法如下：
-  * `scp -r XXXX root@XXX.XXX.XXX.XXX:/A/B/C/testdata/`
-  * WINDOWS中可以用PUTTY携带的PSCP直接代替SCP，或者装上cygwin。
- * 然后在判题机上使用root账户将TESTDATA目录下所有文件及文件夹的权限改为600：`chmod 600 * -R`
- * 关于数据，输入文件为.in，输出文件为.out，一一对应。
+# 运行
+ * 在相应目录下执行`nohup ./dispatcher`、`nohup ./judger`、`nohup ./vjudge`启动dispatcher、judger和vjudge
+ * 评测数据放在judger下的`testdata`目录，输入文件为.in，输出文件为.out，一一对应。special judge放在`spj`目录，请将所有者设置为root、权限设置为600以防泄漏
 
-### VIRTUAL JUDGE爬题说明
- * 在第一版（web-v1）的crawler目录下有我写的各OJ的爬虫，不是特别优美，只是勉强可用，正在迁移至v3。
-  * 用法基本上都是OJ.php?from=XXX&to=XXX，SPOJ除外，SPOJ参数是code=XXX。
-  * UVALIVE用了各种SPECIAL，通用的可以参考UVA.PHP进行修改。
-  * LIGHTOJ需要登录才可看题，所以请在LIGHTOJ.PHP里配置帐号。
-
-### 其他
+# 其他
 
 *感谢北师大ACM校队的所有队友们！没有他们的支持，这个OJ是肯定做不到现在这个程度。大家加油！*
 
