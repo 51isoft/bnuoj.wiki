@@ -1,5 +1,5 @@
 # 依赖
- * v1、v2、v3版web均需要`PHP5`以上版本（v1、v2已不再支持），并开启`mysql`和`curl`支持。v3如果需要`[tex]`标签支持，需要`tetex tetex-extra （或texlive） ghostscript imagemagick`，如果打算使用此功能请在conn.php中注释掉`latex_content($data)`函数处理标签。
+ * v1、v2、v3版web均需要`PHP5`以上版本（v1、v2已不再维护），并开启`mysql`和`curl`支持。v3如果需要`[tex]`标签支持，需要`tetex tetex-extra （或texlive） ghostscript imagemagick`，如果打算使用此功能请在conn.php中注释掉`latex_content($data)`函数处理标签。
  * backend：`libmysqlclient libpthread`
  * judger: `libpthread`
  * vjudge: `glib2.0 libre2 libcurl libjpeg libhtmlcxx libcrypto`
