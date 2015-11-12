@@ -20,7 +20,7 @@
  * 编译：
   * git clone https://github.com/BNUACM/bnuoj-backend
   * cd bnuoj-backend/dispatcher-v2
-  * g++ *.cpp -o dispatcher -lpthread -lmysqlclient
+  * ./configure && make
  * 参照config.sample.ini配置config.ini
 
 ## Backend/Judger(Optional)
@@ -28,7 +28,7 @@
  * 编译
   * git clone https://github.com/BNUACM/bnuoj-backend
   * cd bnuoj-backend/judger-v2
-  * g++ *.cpp -o judger -lpthread
+  * ./configure && make
  * 建立工作用户
   * 建立一个低权限的账户，UID填入config.ini中（替换1002）
  * 参照config.sample.ini配置config.ini，注意端口、验证字符串需要与dispatcher配置相同。
@@ -38,14 +38,13 @@
  * 编译
   * git clone https://github.com/BNUACM/bnuoj-vjudge
   * cd bnuoj-vjudge/vjudge-v2/
-  * gcc -c entities.c
-  * g++ *.cpp -o vjudge \`(pkg-config --cflags glib-2.0)\` -lre2 -lcurl -lpthread -ljpeg -lhtmlcxx -lcrypto -lglib-2.0 entities.o 
+  * ./configure && make
  * 参照config.sample.ini配置config.ini，注意端口和验证字符串需要与dispatcher相同。
   * 通过config.ini中相应字段的有无可以开启/关闭相应的VJ，例如若其中有[PKU]字段则开启PKU的VJ，没有则关闭。
   * 每一VJ下可配置一个以上的帐号，以加快判题速度。
 
 # 运行
- * 在相应目录下执行`nohup ./dispatcher`、`nohup ./judger`、`nohup ./vjudge`启动dispatcher、judger和vjudge
+ * 在相应目录下执行`nohup ./src/dispatcher`、`nohup ./src/judger`、`nohup ./src/vjudge`启动dispatcher、judger和vjudge
  * 评测数据放在judger下的`testdata`目录，输入文件为.in，输出文件为.out，一一对应。special judge放在`spj`目录，请将所有者设置为root、权限设置为600以防泄漏
 
 # 其他
